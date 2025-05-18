@@ -1,6 +1,6 @@
 # 🐦 Flappy Bird with Multiplayer - How To Install, Compile & Launch
 
-* Clone this git repository and go to mzapo_template folder.
+* Clone this git repository and go to `mzapo_template` folder.
 
 * Load the necessary data by executing a `make init` command.
 
