@@ -145,7 +145,7 @@ Performs hitbox detection:
 * Checks pipe collision (top and bottom)
 * Also returns 1 if the player successfully passes a pipe
 
-### **Used constants**
+#### **Used constants**
 
 * `GAP`: Vertical space between top and bottom pipes
 * `GRAVITY_FORCE`: Constant force pulling player downward
@@ -267,6 +267,73 @@ Loads a PPM (P6) image from a file and returns a pointer to a newly allocated `I
 * Allocates memory for the pixel data
 * Reads raw pixel data into the `data` buffer
 
+---
+
+## `graphics.c`
+
+#### Overview
+
+This module provides functions for rendering images, text, and UI elements into a framebuffer (`origin_fb`) representing a 480x320 pixel display. It supports drawing pixels, scaled pixels, characters with different fonts (fixed and variable width), and menus. The framebuffer content can then be pushed to the physical LCD device (`origin_lcd`). It handles transparency, highlighting, and basic UI interactions for a game interface.
+
+#### Function Reference
+
+
+###### `void write_img_to_buffer(Img* img, int x_pos, int y_pos)`
+
+Draws an image into the framebuffer at the specified position. Pixels that lie outside the screen bounds or have the transparent color code (17289) are skipped to ensure correct rendering.
+
+###### `void draw_pixel(int x, int y, unsigned short color)`
+
+Sets a single pixel in the framebuffer to the given color if the coordinates are within screen bounds.
+
+###### `void draw_pixel_big(int x, int y, unsigned short color, int scale)`
+
+Draws a scaled square “pixel” of dimensions `scale x scale` by repeatedly calling `draw_pixel`.
+
+###### `int draw_changing_width_char(int x_pos, int y_pos, char ch, int highlighted, int scale, font_descriptor_t *fdes)`
+
+Draws a variable-width character at the given position with optional highlighting and scaling applied. The function returns the pixel width that the drawn character occupies.
+
+###### `int draw_sparse_char(int x_pos, int y_pos, char ch, int highlighted, int scale, font_descriptor_t *font)`
+
+Draws a fixed-width sparse font character with highlighting and scaling options. Returns the pixel width occupied by the character.
+
+###### `void draw_font(unsigned int x_pos, unsigned int y_pos, int size, char *str, int highlighted, int font_style)`
+
+Renders a string of text starting at the specified position, using the chosen font style and highlighting parameters.
+
+###### `void draw_buffer()`
+
+Transfers the current framebuffer content to the physical LCD device by issuing `parlcd_write_*` commands.
+
+###### `void draw_menu_bars(int highlighted, int x, int y, int padding)`
+
+Draws a vertical menu consisting of the items “Single Player,” “Multi Player,” “Stats,” and “Exit,” with the item indexed by `highlighted` visually highlighted.
+
+###### `void draw_stats()`
+
+Displays the stats screen using a background image and waits for a knob click event before exiting.
+
+###### `void redraw_game_multiplayer(int player_count, GameObject_t **player_arr, int isPlaying)`
+
+Redraws the multiplayer game scene, including players, pipes, and scores based on the current game state.
+
+###### `void add_text_to_buffer(char *pattern, int x, int y, ...)`
+
+Formats a string using `printf`-style formatting and draws the resulting text into the framebuffer.
+
+###### `int char_width(int ch, font_descriptor_t *font)`
+
+Returns the pixel width of a specified character when rendered in the given font.
+
+**Used Constants**
+
+* Transparent color code: `17289`
+* LCD command code for data writing: `0x2c`
+* Highlight colors (e.g., subtle gray `0xd71c`, background blue `0x7639`, white `0xffff`, black `0x0`)
+* `SCREEN_WIDTH` = 480
+* `SCREEN_HEIGHT` = 320
+* Font styles: `SAME_WIDTH_FONT` for rom8x16, `CHANGING_WIDTH_FONT` for prop14x16
 ---
 
 ### Other used global variables
