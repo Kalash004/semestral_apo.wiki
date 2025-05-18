@@ -158,6 +158,7 @@ Performs hitbox detection:
 * `GRAVITY_FORCE`: Constant force pulling player downward
 * `JUMP_FORCE`: Value added to acceleration when player jumps
 * `JUMP_PER_FRAME`: Damping applied during upward motion
+* Pipe presets: Handling pipe positioning (e.g. `PIPE_RIGHTMOST_POSITION` -> pipes return there when the left border is reached), shifts during refreshing, pipe location where +1 score gets added
 
 ---
 
