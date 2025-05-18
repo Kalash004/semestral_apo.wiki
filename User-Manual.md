@@ -4,7 +4,7 @@
 
 **To Install And Launch The App:**
 
-[How To Install](How-To-Install)
+* [How To Install](How-To-Install)
 
 **To Exit The App:**
 
