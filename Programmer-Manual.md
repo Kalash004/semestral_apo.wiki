@@ -1,11 +1,18 @@
 ## 🐦 Flappy Bird with Multiplayer - Programmer's Manual
 
 ### **File structure:**
+
 [main.c](#mainc)
+
 [game.c](#gamec)
+
 [peripherals.c](#peripheralsc)
+
 [stats.c](#statsc)
+
 [img.c](#imgc)
+
+[graphics.c](#graphicsc)
 
 ---
 
