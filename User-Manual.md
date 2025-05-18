@@ -1,4 +1,4 @@
-## 🐦 Flappy Bird with Multiplayer - User Manual, How To Install/Compile/Play
+# 🐦 Flappy Bird with Multiplayer - User Manual, How To Play
 
 ### 🏁 Launching And Exiting The App
 
