@@ -1,6 +1,65 @@
 ## 🐦 Flappy Bird with Multiplayer - Programmer's Manual
 
 ---
+
+## `main.c`
+
+### **Overview**
+
+This module manages the initialization of game assets, input device setup, image loading, pipe configuration, and the game’s main loop. It includes logic for both single-player and multiplayer modes and handles main menu navigation via rotary knobs and clicks.
+
+### **Function Reference**
+
+###### `int main(int argc, char *argv[])`
+
+Main entry point of the program. Locks execution using `serialize()`, runs the `program()` function, and then unlocks with `serialize_unlock()`.
+
+###### `void serialize()`
+
+Ensures that only one instance of the application is running at a time. If locked, prints a message and waits.
+
+###### `void program()`
+
+Initializes framebuffer, LED, and game assets (images, pipes, and player data). Enters an infinite loop which displays the main menu and handles game mode selection:
+
+* **Single-player**
+* **Multiplayer (2–3 players)**
+* **View statistics**
+
+###### `void add_to_player_arr(GameObject_t **player_arr, Img *bird_img, int knob_id, int x, int y, int player_count)`
+
+Helper function to initialize a player in the array with an image, knob input ID, and position. Used during player selection.
+
+###### `void choose_singleplayer_knob(GameObject_t **player_arr)`
+
+Displays background and waits for the player to press one of the knobs (RED, GREEN, BLUE). Based on the knob pressed, assigns the corresponding bird image and player data. LED confirms selection.
+
+###### `int choose_player_knobs(GameObject_t **player_arr)`
+
+Waits for 2–3 players to press knobs. Each knob click is associated with a bird color and initializes one player in the array. Redraws screen to show players as they join. Returns total player count.
+
+###### `void main_menu(options_t *opts, void *lcd)`
+
+Displays the main menu using framebuffer and large fonts. Allows navigation via knob rotation and selection via click. Options:
+
+* Single-player
+* Multiplayer
+* Statistics
+* Exit
+
+Sets the appropriate `opts->game_mode` field for use in `program()`.
+
+###### `void exit_game()`
+
+Clears the framebuffer and exits the game. (Optional: saving game stats can be added here.)
+
+## **Key Structures and Types**
+
+###### `options_t`
+
+Used in menu logic. Holds the selected game mode.
+
+---
 ## `game.c`
 
 ### **Overview**
