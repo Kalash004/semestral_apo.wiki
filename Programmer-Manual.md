@@ -199,7 +199,7 @@ Sets the color of the RGB LED identified by `led_num` (0 or 1). The color is giv
 
 #### **Overview**
 
-This module handles reading and writing player statistics to a file named `stats.txt`. It supports retrieving the highest score, last single player score, and last multiplayer scores, and saving updated statistics after each game session.
+This module handles reading and writing player statistics to a file. It supports retrieving the highest score, last single player score, and last multiplayer scores, and saving updated statistics after each game session.
 
 #### **Function Reference**
 
