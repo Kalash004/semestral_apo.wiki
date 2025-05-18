@@ -1,12 +1,10 @@
-## 🐦 Flappy Bird with Multiplayer - User Manual
+## 🐦 Flappy Bird with Multiplayer - User Manual, How To Install/Compile/Play
 
 ### 🏁 Launching And Exiting The App
 
-**To Launch The App:**
+**To Install And Launch The App:**
 
-* Clone the git repository and go to `mzapo_template` folder. 
-* Load the necessary data by executing a `make init` command.
-* Finally, load the game by entering a `make run` command.
+[How To Install](How-To-Install)
 
 **To Exit The App:**
 
