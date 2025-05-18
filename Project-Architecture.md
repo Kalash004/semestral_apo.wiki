@@ -1,4 +1,5 @@
-## 🐤 
+🐦 Flappy Bird with Multiplayer - Project Architecture & Structure 
+
 ## Project Modules
 
 ### `main.c`
