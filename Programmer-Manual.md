@@ -79,7 +79,7 @@ Used in menu logic. Holds the selected game mode.
 
 #### **Overview**
 
-This module implements the core gameplay loop, physics, collision detection, and pipe management for a Flappy Bird-style game supporting up to three players using knobs (RED, GREEN, BLUE). It manages player states, scoring, and game restart logic.
+This module implements the core gameplay loop, physics, collision detection, and pipe management for the game supporting up to three players using knobs (RED, GREEN, BLUE). It manages player states, scoring, and game restart logic.
 
 #### **Key Structures and Types**
 
