@@ -1,4 +1,4 @@
-## 
+## 🐦 Flappy Bird with Multiplayer
 
 ### 🎮 Brief Description
 
