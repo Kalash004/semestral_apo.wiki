@@ -45,7 +45,8 @@ The game ends when the bird hits an obstacle or the edge of the screen. The scor
 
 **LED indication:**
 
-* Green light: shows that you can start a game
+* Yellow light (appears after entering the game): shows that you have to choose your knob
+* Green light (appears after second knob press): shows that you can start a game
 
 ### 🤼 Multiplayer Mode
 
@@ -69,6 +70,7 @@ The game ends when the last bird alive hits an obstacle or the edge of the scree
 
 **LED indication:**
 
+* Yellow light (appears after entering the game): shows that players have to choose the knobs
 * Green light (appears after second active knob press): shows that you can start a game
 
 ### 📊 Stats
