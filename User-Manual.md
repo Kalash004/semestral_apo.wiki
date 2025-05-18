@@ -1,9 +1,5 @@
 ## 🐦 Flappy Bird with Multiplayer - User Manual
 
-### 🎮 Brief Description
-
-The classic arcade game **Flappy Bird** ([more details here](https://en.wikipedia.org/wiki/Flappy_Bird)) extended with a multiplayer mode. Two players compete to fly the longest distance. Each player controls their character using their own knob on the board.
-
 ### 🏁 Launching And Exiting The App
 
 **To Launch The App:**
