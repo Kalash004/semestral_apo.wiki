@@ -11,3 +11,4 @@ The classic arcade game **Flappy Bird** ([more details here](https://en.wikipedi
 * [User Manual](User-Manual)
 * [Programmer Manual](Programmer-Manual)
 * [Project Architecture](Project-Architecture)
+* [How To Install, Compile & Launch](How-To-Install)
