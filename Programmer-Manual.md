@@ -1,7 +1,7 @@
 ## 🐦 Flappy Bird with Multiplayer - Programmer's Manual
 
 ### **File structure:**
-[game.c](Progammer-Manual/game.c)
+[game.c](#game.c)
 
 
 ---
