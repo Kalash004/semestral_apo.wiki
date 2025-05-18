@@ -1,4 +1,4 @@
-## 🐦 Flappy Bird with Multiplayer
+# 🐤 Flappy Bird with Multiplayer
 
 **Course:** Computer Architecture (APO)  
 **Development Team:** *Anton Kalašnikov, Constantin Kolomiiets*
