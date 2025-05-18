@@ -1,5 +1,9 @@
 ## 🐦 Flappy Bird with Multiplayer - Programmer's Manual
 
+### **File structure:**
+[game.c](Progammer-Manual/game.c)
+
+
 ---
 
 ## `main.c`
@@ -22,9 +26,10 @@ Ensures that only one instance of the application is running at a time. If locke
 
 Initializes framebuffer, LED, and game assets (images, pipes, and player data). Enters an infinite loop which displays the main menu and handles game mode selection:
 
-* **Single-player**
-* **Multiplayer (2–3 players)**
-* **View statistics**
+* Single-player
+* Multiplayer (2–3 players)
+* View statistics
+* Exit game
 
 ###### `void add_to_player_arr(GameObject_t **player_arr, Img *bird_img, int knob_id, int x, int y, int player_count)`
 
@@ -53,7 +58,7 @@ Sets the appropriate `opts->game_mode` field for use in `program()`.
 
 Clears the framebuffer and exits the game. (Optional: saving game stats can be added here.)
 
-## **Key Structures and Types**
+#### **Key Structures and Types**
 
 ###### `options_t`
 
@@ -62,11 +67,11 @@ Used in menu logic. Holds the selected game mode.
 ---
 ## `game.c`
 
-### **Overview**
+#### **Overview**
 
 This module implements the core gameplay loop, physics, collision detection, and pipe management for a Flappy Bird-style game supporting up to three players using knobs (RED, GREEN, BLUE). It manages player states, scoring, and game restart logic.
 
-### **Key Structures and Types**
+#### **Key Structures and Types**
 
 ###### `GameObject_t`
 
@@ -81,7 +86,7 @@ Represents a game object such as a player or a pipe. Fields used:
 * `debounce`: Helps handle knob click debouncing
 
 
-### **Function Reference**
+#### **Function Reference**
 
 ###### `void restart_game_objects_multi(int player_count, GameObject_t **player_object_arr)`
 
@@ -145,3 +150,128 @@ Performs hitbox detection:
 * `JUMP_PER_FRAME`: Damping applied during upward motion
 
 ---
+
+## `peripherals.c`
+
+#### **Overview**
+
+This module provides functions to read the state of rotary knobs and LED lights. It supports detecting knob rotation and clicks with debouncing, and allows setting colors on two RGB LEDs.
+
+#### **Function Reference**
+
+###### `int get_knob_rotation()`
+
+Reads the current rotation position of the rotary knobs by accessing SPI register values. Returns:
+
+* `1` if the knob has rotated clockwise
+* `-1` if rotated counterclockwise
+* `0` if no significant rotation detected (accounts for jitter)
+
+This function uses a static variable to track the previous knob position and calculates the rotation difference.
+
+###### `int get_knob_click(int knob_num, int *debounce)`
+
+Detects if a specific knob button (`knob_num` = 0,1,2) has been clicked. Implements debouncing logic using a pointer to an external debounce flag:
+
+* Returns `1` on a valid click
+* Returns `0` otherwise
+
+If the knob number is out of range (<0 or >2), it returns 0 immediately.
+
+###### `void led_draw(int led_num, uint32_t color)`
+
+Sets the color of the RGB LED identified by `led_num` (0 or 1). The color is given as a 24-bit value (e.g., 0xRRGGBB) written directly to the corresponding SPI register controlling the LEDs.
+
+---
+
+## `stats.c`
+
+#### **Overview**
+
+This module handles reading and writing player statistics to a file named `stats.txt`. It supports retrieving the highest score, last single player score, and last multiplayer scores, and saving updated statistics after each game session.
+
+#### **Function Reference**
+
+###### `void get_stats_from_file()`
+
+Reads the statistics from `stats.txt` and displays them on screen by calling `add_text_to_buffer()`:
+
+* Highest player score
+* Last single player score
+* Last multiplayer scores for Red, Green, and Blue players
+
+Reports errors if the file cannot be opened or data cannot be read.
+
+
+###### `int get_highest_score()`
+
+Reads and returns the highest player score from the statistics file. Also displays it using `add_text_to_buffer()`. Prints an error message if reading fails.
+
+
+###### `void save_stats_to_file(unsigned int highest_players_score, int flag, unsigned int last_game_score[3], unsigned int last_single_game_score)`
+
+Saves player statistics to the file based on the mode defined by `flag`:
+
+* `flag == 0`: Save only the highest player score
+* `flag == 1`: Save highest player score and last single player score
+* Other: Save highest player score and the last multiplayer scores for Red, Green, and Blue players
+
+Opens the file in read/write mode (`r+`). If the file cannot be opened, prints an error message. Ensures data is flushed after writing.
+
+
+### **Used constants**
+
+* `PATH`: Base file path prefix for stats file location
+
+---
+
+## `img.c`
+
+#### **Overview**
+
+This module provides functionality to load PPM (P6) images from disk into a structured format and convert pixel RGB values to 16-bit RGB565 hexadecimal format suitable for display.
+
+#### **Key Structures and Types**
+
+###### `Pixel`
+
+Represents a single pixel with 8-bit red, green, and blue components.
+
+###### `Img`
+
+Represents an image containing:
+
+* `w`, `h`: Image width and height
+* `data`: Pointer to an array of `Pixel` structs storing raw image data
+
+#### **Function Reference**
+
+###### `uint32_t convert_rgb_to_hexa(Pixel rgb)`
+
+Converts a 24-bit RGB pixel to 16-bit RGB565 format:
+
+* Extracts red (5 bits), green (6 bits), and blue (5 bits) from the pixel
+* Combines them into a single 16-bit hex value used by the display hardware
+
+###### `Img* ppm_load_image(char *path)`
+
+Loads a PPM (P6) image from a file and returns a pointer to a newly allocated `Img` struct:
+
+* Opens the image file in binary mode
+* Verifies the file is in P6 format
+* Skips optional comment lines starting with `#`
+* Reads image dimensions and maximum RGB value
+* Allocates memory for the pixel data
+* Reads raw pixel data into the `data` buffer
+
+---
+
+### Other used global variables
+Great question! Here’s how these variables fit into the context of your previous files and overall project:
+
+* `membase` → access to hardware registers (knobs, LEDs)
+* `origin_fb` → in-memory framebuffer used to hold pixel data that are then displayed using `draw_buffer`
+* `origin_lcd` → pointer/interface to the LCD device for hardware control
+
+---
+
