@@ -1,4 +1,4 @@
-## 🐦 Flappy Bird with Multiplayer - Programmer's Manual
+# 🐦 Flappy Bird with Multiplayer - Programmer's Manual
 
 ### **File structure:**
 
