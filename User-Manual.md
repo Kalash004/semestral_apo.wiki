@@ -17,7 +17,7 @@ After launching the game, you are presented with the main menu, where you can pr
 **Available Buttons:**
 
 * Singleplayer: play alone
-* Multiplayer: compete in a pair
+* Multiplayer: compete in 2-3 players
 * Stats: view highest reached score and last game scores
 * Exit: turn off the game
 
