@@ -14,6 +14,9 @@
 
 [graphics.c](#graphicsc)
 
+[header.h](#headerh)
+
+
 ---
 
 ## `main.c`
@@ -353,3 +356,13 @@ Great question! Here’s how these variables fit into the context of your previo
 
 ---
 
+## `header.h`
+
+#### Overview
+
+This module provides necessary definitions and strctures that are used in multiple functions.
+Structures available:
+* [`GameObject_t`](#birdc)
+* [`Pixel`](#imgc)
+* [`Img`](#imgc)
+* [`options_t`](#mainc)
